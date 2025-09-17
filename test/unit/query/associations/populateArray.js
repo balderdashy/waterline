@@ -123,5 +123,49 @@ describe('Collection Query ::', function() {
         return done();
       });
     });
+
+    it('should allow populate with select subcriteria for singular associations', function(done) {
+      Car.find()
+      .populate('driver', {
+        select: ['name']
+      })
+      .exec(function(err, car) {
+        if (err) {
+          return done(err);
+        }
+
+        assert(car[0].driver);
+        return done();
+      });
+    });
+
+    it('should allow populate with omit subcriteria for singular associations', function(done) {
+      Car.find()
+      .populate('driver', {
+        omit: ['id']
+      })
+      .exec(function(err, car) {
+        if (err) {
+          return done(err);
+        }
+
+        assert(car[0].driver);
+        return done();
+      });
+    });
+
+    it('should throw error when both select and omit are provided together', function(done) {
+      Car.find()
+      .populate('driver', {
+        select: ['name'],
+        omit: ['id']
+      })
+      .exec(function(err, car) {
+        assert(err);
+        assert.equal(err.code, 'E_INVALID_POPULATES');
+        assert(err.message.indexOf('providing both `select` AND `omit`') > -1);
+        return done();
+      });
+    });
   });
 });
