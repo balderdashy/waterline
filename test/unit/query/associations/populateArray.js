@@ -143,7 +143,7 @@ describe('Collection Query ::', function() {
     it('should allow populate with omit subcriteria for singular associations', function(done) {
       Car.find()
       .populate('driver', {
-        omit: ['id']
+        omit: ['car']
       })
       .exec(function(err, car) {
         if (err) {
